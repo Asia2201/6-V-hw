@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Семестрова контрольна робота з математики • 6 клас</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="site-title">СЕМЕСТРОВА КОНТРОЛЬНА РОБОТА З МАТЕМАТИКИ • 6 КЛАС</div>
+          <div class="site-subtitle">Інтерактивний робочий зошит на 8 аркушів (6 розділів × 12 балів)</div>
+        </div>
+        <div class="student-badges">
+          <span class="badge-pill" id="hdrStudentName">👤 Учень: Не вказано</span>
+          <span class="badge-pill" id="hdrStudentClass">🏫 Клас: —</span>
+          <span class="badge-pill" id="hdrGradesCount">📊 Оцінок: 0 / 6</span>
+        </div>
+      </div>
+
+      <nav class="sheets-nav" aria-label="Навігація по 8 аркушах">
+        <button type="button" class="sheet-tab active" data-sheet="1">Аркуш 1. ПІБ і клас</button>
+        <button type="button" class="sheet-tab" data-sheet="2">Аркуш 2. Подільність</button>
+        <button type="button" class="sheet-tab" data-sheet="3">Аркуш 3. НСД і НСК</button>
+        <button type="button" class="sheet-tab" data-sheet="4">Аркуш 4. Додавання дробів</button>
+        <button type="button" class="sheet-tab" data-sheet="5">Аркуш 5. Множення дробів</button>
+        <button type="button" class="sheet-tab" data-sheet="6">Аркуш 6. Дріб від числа</button>
+        <button type="button" class="sheet-tab" data-sheet="7">Аркуш 7. Пропорції</button>
+        <button type="button" class="sheet-tab" data-sheet="8">Аркуш 8. Звіт (6 оцінок)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="sheetsHost">
+
+    <!-- АРКУШ 1. ПІБ І КЛАС -->
+    <section class="sheet-panel active" id="sheet-1">
+      <div class="card">
+        <div class="sheet-header">
+          <div>
+            <span class="sheet-tag">Аркуш 1 із 8 • Титульна сторінка учня</span>
+            <h1 class="sheet-title">СЕМЕСТРОВА КОНТРОЛЬНА РОБОТА З МАТЕМАТИКИ (6 клас)</h1>
+          </div>
+          <div class="score-badge">6 оцінок по 12 балів</div>
+        </div>
+
+        <p style="margin-bottom: 18px; color: var(--text-muted);">
+          Вітаю! Ця робота складається з <strong>8 аркушів</strong>: на першому ти вказуєш свої дані, на аркушах <strong>2–7</strong> виконуєш завдання шести розділів (кожен розділ оцінюється у <strong>12 балів</strong>), а на <strong>Аркуші 8</strong> отримуєш підсумковий звіт із усіма 6 оцінками.
+        </p>
+
+        <div id="regStatusMsg" class="alert-box" style="display: none;"></div>
+
+        <form id="studentForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inpFullName">Прізвище та ім'я учня (ПІБ) *</label>
+              <input type="text" id="inpFullName" class="form-control" placeholder="Наприклад: Мельник Софія" required>
+            </div>
+            <div class="form-group">
+              <label for="inpClass">Клас *</label>
+              <input type="text" id="inpClass" class="form-control" placeholder="Наприклад: 6-А" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="max-width: 330px;">
+            <label for="inpDate">Дата виконання роботи</label>
+            <input type="date" id="inpDate" class="form-control">
+          </div>
+
+          <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px;">
+            <button type="submit" class="btn btn-primary">Зберегти та перейти до Аркуша 2 →</button>
+            <button type="button" class="btn btn-outline" data-nav-sheet="8">Переглянути Аркуш 8 (Звіт)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- АРКУШІ 2–7 генеруються автоматично скриптом js/app.js -->
+
+    <!-- АРКУШ 8. ПІДСУМКОВИЙ ЗВІТ -->
+    <section class="sheet-panel" id="sheet-8">
+      <div class="card">
+        <div class="sheet-header">
+          <div>
+            <span class="sheet-tag">Аркуш 8 із 8 • Підсумкова відомість</span>
+            <h2 class="sheet-title">ЗВІТ ПРО ВИКОНАННЯ СЕМЕСТРОВОЇ РОБОТИ</h2>
+          </div>
+          <div class="score-badge">6 оцінок (12-бальна шкала)</div>
+        </div>
+
+        <div class="alert-box">
+          <strong>Учень / учениця:</strong> <span id="repStudentName">Не вказано</span> &nbsp;|&nbsp;
+          <strong>Клас:</strong> <span id="repStudentClass">—</span> &nbsp;|&nbsp;
+          <strong>Дата:</strong> <span id="repWorkDate">—</span>
+        </div>
+
+        <div class="report-summary-grid">
+          <div class="summary-box">
+            <span>Перевірено розділів</span>
+            <strong id="repGradedCount">0 із 6</strong>
+          </div>
+          <div class="summary-box">
+            <span>Сума балів за 6 розділів</span>
+            <strong id="repTotalSum">0 / 72 балів</strong>
+          </div>
+          <div class="summary-box">
+            <span>Середній бал за роботу</span>
+            <strong id="repAverageGrade">0.0 / 12 балів</strong>
+          </div>
+        </div>
+
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>№ Оцінки</th>
+              <th>Розділ контрольної роботи</th>
+              <th>Оцінка (із 12 балів)</th>
+              <th>Рівень навчальних досягнень</th>
+            </tr>
+          </thead>
+          <tbody id="repGradesBody"></tbody>
+        </table>
+
+        <div class="sheet-actions no-print">
+          <button type="button" class="btn btn-outline" data-nav-sheet="7">← Повернутися до Аркуша 7</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-primary" id="btnPrintPdf">📄 Зберегти у PDF / Роздрукувати</button>
+            <button type="button" class="btn btn-soft" id="btnResetAll">🔄 Очистити всі результати</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Семестрова контрольна робота з математики • 6 клас • Усі 6 оцінок автоматично зберігаються у браузері</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
